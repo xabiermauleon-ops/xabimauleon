@@ -89,8 +89,10 @@ button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:
 
 /* ---------- barra ---------- */
 /* ---------- barra ---------- */
-.firma{left:calc(var(--k) * 40);top:calc(var(--k) * 26);font-size:calc(var(--k) * 15);font-weight:600;line-height:calc(var(--k) * 17);margin:0}
-.oficio{left:calc(var(--k) * 40);top:calc(var(--k) * 45);font-size:calc(var(--k) * 13);line-height:calc(var(--k) * 15);margin:0;color:rgba(251,241,236,.72)}
+/* La firma se queda sola arriba a la izquierda, así que baja a 34 para
+   que su centro caiga donde está el del icono y el del conmutador: con
+   el oficio debajo el bloque medía dos líneas y el centro era otro */
+.firma{left:calc(var(--k) * 40);top:calc(var(--k) * 34);font-size:calc(var(--k) * 15);font-weight:600;line-height:calc(var(--k) * 17);margin:0}
 
 /* ---------- entrada ---------- */
 .r1{left:calc(var(--k) * 40);top:calc(var(--k) * 223)}
@@ -108,7 +110,10 @@ button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:
   background:#6E6459 url(img/retrato.webp) center/cover no-repeat;filter:grayscale(1);
 }
 .marca-a{left:calc(var(--k) * 40);top:calc(var(--k) * 448)}
-.marca-b{left:calc(var(--k) * 624);top:calc(var(--k) * 448)}
+/* Diseño va contra el margen derecho y no en una coordenada: es una
+   palabra corta y anclarla a la izquierda la dejaría colgando en mitad
+   de la línea, lejos de XMP® y lejos del borde */
+.marca-b{right:calc(var(--k) * 40);top:calc(var(--k) * 448)}
 .gigante{margin:0;font-size:calc(var(--k) * 112);line-height:calc(var(--k) * 112);letter-spacing:-0.045em;white-space:nowrap}
 
 /* ---------- la obra ---------- */
@@ -341,8 +346,7 @@ body.trabado{overflow:hidden}
 
   /* --- vertical (tableta) --- */
   :root{--mx:48px;--arr:40px;--aba:72px}
-  .firma{font-size:15px;line-height:19px}
-  .oficio{display:block;font-size:13px;line-height:17px;margin-top:1px}
+  .firma{font-size:15px;line-height:19px;margin-top:8px}
   /* el ancla del panel pasa a píxeles: las barras quedan donde estaban,
      a la altura de la firma y contra el margen derecho */
   :root{--mAl:44px;--mAr:calc(var(--mx) - 11px);--mAt:calc(var(--arr) + 3px)}
@@ -430,8 +434,7 @@ body.trabado{overflow:hidden}
   .hamb span + span{margin-top:5px}
   .menu-abierto .hamb span:nth-child(1){transform:translateY(7px) rotate(45deg)}
   .menu-abierto .hamb span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-  .firma{font-size:14px;line-height:18px}
-  .oficio{font-size:11px;line-height:15px;margin-top:-3px}
+  .firma{font-size:14px;line-height:18px;margin-top:6px}
   .retrato{top:72px;width:84px;height:109px}
   .rot{font-size:12px;line-height:16px}
   .r1{margin-top:126px}
@@ -479,7 +482,7 @@ body.trabado{overflow:hidden}
 
 /* ---------------------------------------------------------------
    MENÚ EN ESTRECHO. Tres enlaces caben en una línea a 390 px, pero
-   se amontonan con la firma, el oficio y el retrato en los primeros
+   se amontonan con la firma y el retrato en los primeros
    190 px de alto. El panel va en negro, como todo lo que se despliega
    en este site, y cada entrada dice adónde lleva.
    --------------------------------------------------------------- */
@@ -489,7 +492,7 @@ body.trabado{overflow:hidden}
    borde derecho y a 46 del superior. */
 /* El cuadro de 46 sigue donde estaba, porque de él nace el panel. Lo que
    se recoloca es el icono dentro: centrado en el cuadro caía en 55 y el
-   bloque de la izquierda —firma y oficio— se centra en 43. El área de
+   la firma, arriba a la izquierda, se centra en 43. El área de
    clic no se mueve; se mueve lo que se ve. */
 .hamb{
   position:absolute;z-index:620;display:grid;place-content:start center;
@@ -662,7 +665,6 @@ body.trabado{overflow:hidden}
 
 <div class="hoja">
   <p class="firma">Xabier Mauleón</p>
-  <p class="oficio">Design Lead de producto digital</p>
   <a class="idioma" href="https://xabiermauleon.com/en/" hreflang="en" lang="en">English</a>
   <button class="hamb" id="hamb" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir el menú">
     <span></span><span></span><span></span>
@@ -682,10 +684,10 @@ body.trabado{overflow:hidden}
   <div class="retrato" role="img" aria-label="Retrato de Xabier Mauleón"></div>
 
   <p class="rot r1" id="quien-soy">(1) Quién soy</p>
-  <div class="q1"><p class="dice">Hago producto digital, auditorías UX/UI y accesibilidad. Analizo procesos y los mejoro. Entiendo los problemas.</p></div>
+  <div class="q1"><p class="dice">Director de Arte, Marca y Producto&nbsp;Digital&nbsp;· Especialista en Consultoría UX/UI y Accesibilidad</p></div>
 
   <p class="gigante marca-a">XMP®</p>
-  <p class="gigante marca-b">/Producto digital</p>
+  <p class="gigante marca-b">Diseño</p>
 
   <p class="rot r2">(2) Qué hago</p>
   <div class="q2"><p class="parrafo">Mi trabajo vive en la intersección entre criterio de marca y pensamiento de producto. Entiendo de sistemas visuales, de negocio y de las personas que usan lo que diseño.</p><p class="parrafo">Trabajo con IA de forma nativa — con Claude como compañero habitual de proceso. No como tendencia, sino como parte real de cómo pienso y produzco. Me interesa mucho lo que está pasando ahora mismo y hacia dónde va todo esto.</p></div>
