@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Xabier Mauleón — CV</title>
+<style>
+/* ------------------------------------------------------------------
+   CV de Xabier Mauleón. Fuente del PDF que vive en la raíz del
+   repositorio. Se compone a 1,5x (1190,55 x 1683,75 px) y se imprime
+   a A4 con factor 2/3, que es como se hizo el original: asi los
+   cuerpos quedan en numeros redondos (16, 20,8, 40, 68, 86).
+   Comando: node cv/generar.mjs
+   ------------------------------------------------------------------ */
+
+@font-face { font-family:"Host Grotesk"; font-weight:400; font-style:normal; font-display:block;
+             src:url("tipografias/host-grotesk-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family:"Host Grotesk"; font-weight:500; font-style:normal; font-display:block;
+             src:url("tipografias/host-grotesk-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family:"Host Grotesk"; font-weight:600; font-style:normal; font-display:block;
+             src:url("tipografias/host-grotesk-latin-600-normal.woff2") format("woff2"); }
+
+:root{
+  --oscuro:#0C0B0A;
+  --topo:#887D72;
+  --crema:#FBF1EC;
+
+  --texto:rgba(251,241,236,.7412);   /* cuerpo */
+  --apagado:rgba(251,241,236,.502);  /* rotulos, fechas, pie de puesto */
+  --linea:rgba(251,241,236,.2392);   /* filetes */
+
+  --margen:79.37px;                  /* margen lateral de la hoja */
+  --columna:1031.81px;               /* ancho util */
+  --filete:1.5px;
+}
+
+@page{ size:A4; margin:0 }
+html,body{ margin:0; padding:0 }
+html{ background:var(--oscuro) }
+body{
+  background:var(--oscuro);
+  color:var(--crema);
+  font:400 16.4px/21.75px "Host Grotesk", sans-serif;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:geometricPrecision;
+}
+p,h1,h2,h3,ul,li{ margin:0; padding:0; font-weight:inherit; font-size:inherit; list-style:none }
+
+.hoja{
+  position:relative;
+  width:1190.55px;           /* A4 a 1,5x */
+  height:1683.75px;
+  overflow:hidden;
+  padding:0 var(--margen);
+  box-sizing:border-box;
+}
+.hoja + .hoja{ break-before:page }
+
+/* La primera hoja lleva la banda topo arriba y el negro debajo. */
+.hoja--portada{ background:linear-gradient(var(--topo) 402px, var(--oscuro) 402px) }
+
+/* ---------- cabecera ---------- */
+.cabecera{ display:flex; justify-content:space-between; padding-top:71px }
+.nombre{ font-weight:600; font-size:19.2px; line-height:25.5px }
+.oficio{ font-size:16.4px; line-height:24.4px; color:var(--texto) }
+.contacto{ text-align:right; font-size:16.4px; line-height:22.875px }
+.contacto a{ color:inherit; text-decoration:none }
+
+/* ---------- rotulos de seccion ---------- */
+.rotulo{ font-size:16px; line-height:21.28px; color:var(--apagado) }
+
+/* ---------- declaracion ---------- */
+.declaracion{ font-size:40px; line-height:46.5px; margin-top:20.7px }
+.perfil{ margin-top:72.86px }      /* el rotulo arranca en 258,26 desde el borde */
+
+/* ---------- marca ---------- */
+.marca{
+  display:flex; justify-content:space-between;
+  font-size:86px; line-height:114.38px;
+  letter-spacing:-.0467em;
+  margin-top:54.7px;
+}
+.marca span:last-child{ margin-right:-4.02px }  /* compensa el espaciado final */
+
+/* ---------- experiencia ---------- */
+.experiencia{ margin-top:58.66px }
+.puesto{ border-top:var(--filete) solid var(--linea); padding-top:13.4px; margin-top:23.46px }
+.puesto + .puesto{ margin-top:21px }
+.puesto__titular{ display:flex; justify-content:space-between; align-items:baseline }
+.puesto__cargo{ font-weight:500; font-size:20.8px; line-height:27.66px }
+.puesto__fecha{ font-size:15.6px; line-height:27.66px; color:var(--apagado) }
+.puesto__casa{ font-size:16px; line-height:21.28px; color:var(--apagado); margin-top:1.2px }
+.hitos{ margin-top:11.35px }
+.hito{ position:relative; padding-left:22.63px; color:var(--texto) }
+.hito + .hito{ margin-top:9.75px }
+.hito::before{
+  content:""; position:absolute; left:0; top:9.1px;
+  width:10.5px; height:var(--filete); background:var(--linea);
+}
+.hito b{ font-weight:600; color:var(--crema) }
+
+/* ---------- hoja interior: rejilla de dos columnas ---------- */
+.titular{ font-size:68px; line-height:90.44px; letter-spacing:-.047em; margin-top:3.94px }
+.rejilla{
+  display:grid; grid-template-columns:481.5px 481.5px;
+  column-gap:68.81px; row-gap:18.8px;
+  margin-top:43px;
+}
+.ficha{ border-top:var(--filete) solid var(--linea); padding-top:12.17px }
+.ficha__titular{ display:flex; justify-content:space-between; align-items:baseline; gap:12px }
+.ficha__nombre{ font-weight:500; font-size:18.8px; line-height:22.5px }
+.ficha__fecha{ font-size:14.8px; line-height:22.5px; color:var(--apagado); white-space:nowrap }
+.ficha__pie{ font-size:15.2px; line-height:18px; color:var(--apagado); margin-top:3px }
+
+.seccion{ margin-top:77.6px }
+
+/* ---------- cierre ---------- */
+.cierre{ border-top:var(--filete) solid var(--linea); margin-top:89.8px }
+.cierre__titular{ font-size:68px; line-height:90.44px; letter-spacing:-.047em; margin-top:21px }
+.cierre__datos{ font-size:18px; line-height:24px; color:var(--texto); margin-top:12.8px }
+
+/* ---------- la marca de agua ---------- */
+.remate{ position:absolute; overflow:hidden; pointer-events:none }
+.remate svg{ position:absolute; display:block }
+.remate--portada{ left:0; top:1140px; width:1190.55px; height:543.75px; color:var(--topo) }
+.remate--portada svg{ left:-748.5px; top:58.1px; width:2664.6px; height:3244.74px }
+.remate--interior{ left:0; top:351px; width:1190.55px; height:1332.75px; color:var(--crema); opacity:.038 }
+.remate--interior svg{ left:-255px; top:-50px; width:1700.7px; height:5056.2px }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="xmp" viewBox="0 0 1050 3210.702" preserveAspectRatio="none">
+    <path fill="currentColor" d="M0.00,682.50 L1050.00,0.00 L1050.00,243.00 L0.00,925.50 L0.00,682.50 Z M0.00,4.50 L586.50,369.00 L424.50,490.50 L0.00,243.00 L0.00,4.50 Z M468.00,552.00 L630.00,432.00 L1050.00,678.00 L1050.00,916.50 L468.00,552.00 Z M0.00,1080.54 L1050.00,1080.54 L1050.00,1332.54 L171.00,1697.04 L159.00,1608.54 L1050.00,1971.54 L1050.00,2222.04 L0.00,2222.04 L0.00,2012.04 L888.00,2012.04 L835.50,2082.54 L0.00,1736.04 L0.00,1568.04 L835.50,1220.04 L888.00,1290.54 L0.00,1290.54 L0.00,1080.54 Z M0.00,2433.70 L1050.00,2433.70 L1050.00,2834.20 C1050.00,2919.20 1035.50,2989.20 1006.50,3044.20 C978.50,3100.20 939.50,3141.70 889.50,3168.70 C840.50,3196.70 785.00,3210.70 723.00,3210.70 C666.00,3210.70 612.50,3197.20 562.50,3170.20 C513.50,3144.20 473.50,3103.20 442.50,3047.20 C412.50,2992.20 397.50,2921.20 397.50,2834.20 L397.50,2643.70 L0.00,2643.70 L0.00,2433.70 Z M567.00,2643.70 L567.00,2820.70 C567.00,2882.70 581.00,2927.70 609.00,2955.70 C637.00,2983.70 675.00,2997.70 723.00,2997.70 C772.00,2997.70 810.00,2983.70 837.00,2955.70 C865.00,2927.70 879.00,2882.70 879.00,2820.70 L879.00,2643.70 L567.00,2643.70 Z"/>
+  </symbol>
+</svg>
+
+<!-- ================= hoja 1 ================= -->
+<section class="hoja hoja--portada">
+
+  <header class="cabecera">
+    <div>
+      <h1 class="nombre">Xabier Mauleón</h1>
+      <p class="oficio">Digital Product Design Lead</p>
+    </div>
+    <ul class="contacto">
+      <li><a href="mailto:xabier.mauleon@gmail.com">xabier.mauleon@gmail.com</a></li>
+      <li>+34 607 323 642</li>
+      <li>Madrid, Spain</li>
+      <li><a href="https://xabiermauleon.com">xabiermauleon.com</a></li>
+      <li><a href="https://linkedin.com/in/xabiermauleon">linkedin.com/in/xabiermauleon</a></li>
+    </ul>
+  </header>
+
+  <section class="perfil">
+    <p class="rotulo">(1) Profile</p>
+    <p class="declaracion">I make digital product. I audit UX/UI and accessibility. I improve processes. I understand problems.</p>
+  </section>
+
+  <p class="marca"><span>XMP&#174;</span><span>/Digital product</span></p>
+
+  <section class="experiencia">
+    <p class="rotulo">(2) What I am doing now</p>
+
+    <article class="puesto">
+      <div class="puesto__titular">
+        <h2 class="puesto__cargo">Independent Design Consultant</h2>
+        <p class="puesto__fecha">Mar 2026 &#8211; Present</p>
+      </div>
+      <p class="puesto__casa">Freelance, Madrid</p>
+      <ul class="hitos">
+        <li class="hito"><b>EXTE.</b> Icon system for the full ad-format catalogue: 111 formats across 9 families, from rich media to connected TV, on explicit grid, stroke and colour rules. 444 icons delivered in three weeks, produced through an AI pipeline I directed &#8212; my criteria and verdicts, automated geometry and verification, rules codified for reuse.</li>
+        <li class="hito"><b>IBMot Experience.</b> Sole UX/UI designer of a SaaS platform for a Mallorca dealer network. Project definition and full execution: rental, sales, workshop and motorbike tourism in one product, with public website, back office, financial dashboard and design system in Figma.</li>
+        <li class="hito"><b>Private client.</b> UX, UI and accessibility consulting for the app and landing page: six journeys from sign-up to table payment, reviewed against Nielsen&#8217;s heuristics and WCAG 2.2 AA, with five growth areas identified.</li>
+        <li class="hito"><b>Floreig.</b> Full brand identity for a music and gastronomy festival, plus the hosting and a custom CMS so the client works autonomously.</li>
+        <li class="hito"><b>Data visualisation.</b> Forty-four years of political corruption in Spain mapped and published &#8212; 32 cases, &#8364;8,697M, restated in 2026 euros &#8212; built on Minard and Tufte.</li>
+      </ul>
+    </article>
+
+    <article class="puesto">
+      <div class="puesto__titular">
+        <h2 class="puesto__cargo">Strategic Design Consultant</h2>
+        <p class="puesto__fecha">Nov 2025 &#8211; Feb 2026</p>
+      </div>
+      <p class="puesto__casa">Grupo PRISA</p>
+      <ul class="hitos">
+        <li class="hito">Designed and produced the 2026&#8211;2029 strategic plan presentation for the executive committee, turning a complex strategy into a clear visual story in a three-month window.</li>
+      </ul>
+    </article>
+
+    <article class="puesto">
+      <div class="puesto__titular">
+        <h2 class="puesto__cargo">Design Lead, Marketing and Business Design</h2>
+        <p class="puesto__fecha">Jul 2021 &#8211; Jul 2025</p>
+      </div>
+      <p class="puesto__casa">Cond&#233; Nast International</p>
+      <ul class="hitos">
+        <li class="hito">Led UX/UI for the five Shopify subscription stores of Cond&#233; Nast Spain (Vogue, GQ, AD, Vanity Fair, Traveler), from wireframes to checkout. I led a design team of 14.</li>
+        <li class="hito">Extended the model to the Middle East (Dubai) with ONIL Agency, with interactive data-capture experiences on Cooltabs and Swoogo.</li>
+        <li class="hito">Led display and payment-method design, tracked in Salesforce, HubSpot, GTM and BlueKai. Conversion up about 2%.</li>
+      </ul>
+    </article>
+  </section>
+
+  <div class="remate remate--portada"><svg><use href="#xmp"/></svg></div>
+</section>
+
+<!-- ================= hoja 2 ================= -->
+<section class="hoja">
+  <div class="remate remate--interior"><svg><use href="#xmp"/></svg></div>
+
+  <section style="padding-top:73.76px">
+    <p class="rotulo">(3) Career</p>
+    <h2 class="titular">More experience</h2>
+    <div class="rejilla">
+      <article class="ficha">
+        <div class="ficha__titular"><h3 class="ficha__nombre">Lecturer, Digital Design</h3><p class="ficha__fecha">Mar 2023 &#8211; Jun 2025</p></div>
+        <p class="ficha__pie">Vogue College of Fashion Spain / Universidad de Nebrija</p>
+      </article>
+      <article class="ficha">
+        <div class="ficha__titular"><h3 class="ficha__nombre">UX Design Lead, CNX agency</h3><p class="ficha__fecha">Jul 2017 &#8211; Jun 2021</p></div>
+        <p class="ficha__pie">Cond&#233; Nast Spain</p>
+      </article>
+      <article class="ficha">
+        <div class="ficha__titular"><h3 class="ficha__nombre">Senior Designer, CNX agency</h3><p class="ficha__fecha">Jul 2016 &#8211; Jun 2017</p></div>
+        <p class="ficha__pie">Cond&#233; Nast Spain</p>
+      </article>
+      <article class="ficha">
+        <div class="ficha__titular"><h3 class="ficha__nombre">Head of Design</h3><p class="ficha__fecha">Sep 2011 &#8211; Jun 2016</p></div>
+        <p class="ficha__pie">S Moda, El Pa&#237;s</p>
+      </article>
+      <article class="ficha">
+        <div class="ficha__titular"><h3 class="ficha__nombre">Designer</h3><p class="ficha__fecha">Apr 2005 &#8211; Sep 2011</p></div>
+        <p class="ficha__pie">Glamour Magazine, Cond&#233; Nast Spain</p>
+      </article>
+      <article class="ficha">
+        <div class="ficha__titular"><h3 class="ficha__nombre">Junior Designer</h3><p class="ficha__fecha">2001 &#8211; 2003</p></div>
+        <p class="ficha__pie">Grupo Recoletos &#183; CD/ON Servicios de Comunicaci&#243;n</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="seccion">
+    <p class="rotulo">(4) Education and certifications</p>
+    <div class="rejilla" style="margin-top:24px">
+      <article class="ficha">
+        <div class="ficha__titular"><h3 class="ficha__nombre">Vostok VII, Master in UX and Interaction Design</h3><p class="ficha__fecha">2018&#8211;2019</p></div>
+        <p class="ficha__pie">Tramontana, Javier Ca&#241;ada</p>
+      </article>
+      <article class="ficha">
+        <div class="ficha__titular"><h3 class="ficha__nombre">Master in Art Direction</h3><p class="ficha__fecha">2009&#8211;2011</p></div>
+        <p class="ficha__pie">Lightbox Academy</p>
+      </article>
+      <article class="ficha">
+        <div class="ficha__titular"><h3 class="ficha__nombre">Diploma in Graphic Design</h3><p class="ficha__fecha">1997&#8211;2000</p></div>
+        <p class="ficha__pie">IED, Istituto Europeo di Design</p>
+      </article>
+      <article class="ficha">
+        <div class="ficha__titular"><h3 class="ficha__nombre">AI Fluency: Framework and Foundations</h3><p class="ficha__fecha">2026</p></div>
+        <p class="ficha__pie">Anthropic</p>
+      </article>
+      <article class="ficha">
+        <div class="ficha__titular"><h3 class="ficha__nombre">Claude 101</h3><p class="ficha__fecha">2026</p></div>
+        <p class="ficha__pie">Anthropic</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="seccion">
+    <p class="rotulo">(5) What I bring</p>
+    <div class="rejilla" style="margin-top:24px">
+      <article class="ficha">
+        <h3 class="ficha__nombre">Product and UX</h3>
+        <p class="ficha__pie">Senior UX/UI, end to end &#183; Wireframes and user journeys &#183; Usability testing and UX audits &#183; Accessibility, WCAG 2.2 AA</p>
+      </article>
+      <article class="ficha">
+        <h3 class="ficha__nombre">Design systems</h3>
+        <p class="ficha__pie">Tokens and component libraries &#183; Reusable templates &#183; Production at scale</p>
+      </article>
+      <article class="ficha">
+        <h3 class="ficha__nombre">Build</h3>
+        <p class="ficha__pie">Figma &#183; HTML and CSS &#183; Shopify Plus</p>
+      </article>
+      <article class="ficha">
+        <h3 class="ficha__nombre">Generative AI</h3>
+        <p class="ficha__pie">Claude, ChatGPT, Midjourney, Flux, Firefly &#183; In production, not only for exploration</p>
+      </article>
+      <article class="ficha">
+        <h3 class="ficha__nombre">Analytics</h3>
+        <p class="ficha__pie">Salesforce, HubSpot, GTM, BlueKai</p>
+      </article>
+      <article class="ficha">
+        <h3 class="ficha__nombre">Leadership</h3>
+        <p class="ficha__pie">Design teams of up to 14 &#183; Stakeholder alignment &#183; Mentoring and client work</p>
+      </article>
+      <article class="ficha">
+        <h3 class="ficha__nombre">Craft</h3>
+        <p class="ficha__pie">Typography and art direction &#183; Adobe suite</p>
+      </article>
+      <article class="ficha">
+        <h3 class="ficha__nombre">Languages</h3>
+        <p class="ficha__pie">Spanish, native &#183; English, professional</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="cierre">
+    <h2 class="cierre__titular">Let&#8217;s talk.</h2>
+    <p class="cierre__datos">xabier.mauleon@gmail.com &#183; xabiermauleon.com</p>
+  </section>
+</section>
+
+</body>
+</html>

@@ -10,9 +10,10 @@ publica.
 
 ```
 index.html              la página entera — maqueta, estilos y guion
+cv/                     la fuente del CV y el comando que genera el PDF
 img/retrato.webp        el retrato
 img/mk/*.webp           las piezas de los veinte proyectos
-cv-xabier-mauleon.pdf   el CV, enlazado desde el pie
+cv-xabier-mauleon.pdf   el CV, enlazado desde el pie — se genera, no se edita
 og.jpg                  la tarjeta de 1200×630 para compartir en redes
 favicon.svg
 icono-180.png           icono para iOS
@@ -39,6 +40,12 @@ cambias una imagen, cambia el número.
 La maqueta de escritorio son coordenadas absolutas multiplicadas por `--k`,
 que vale 1 a 1440 px y escala con la ventana. Por debajo de 1180 px todo pasa
 a flujo normal y mandan los márgenes de las media queries.
+
+## El CV
+
+`cv-xabier-mauleon.pdf` sale de `cv/cv.html` con `node cv/generar.mjs`. No se
+edita el PDF: se edita el HTML y se vuelve a generar. Los detalles, en
+`cv/README.md`.
 
 ## Las imágenes
 
