@@ -528,6 +528,15 @@ body.trabado{overflow:hidden}
 .idioma:hover,.idioma:focus-visible{color:var(--hueso);outline:none}
 .idioma:focus-visible{text-decoration:underline;text-underline-offset:4px}
 .menu-abierto .idioma{opacity:0;pointer-events:none;transition:opacity 180ms ease}
+/* Con una ficha abierta, el botón de menú y el conmutador de idioma se
+   quedaban flotando encima de Siguiente y Cerrar: dos barras distintas
+   peleando por la misma esquina. La ficha ya trae la suya, así que la
+   cabecera se retira mientras dure. visibility los saca también del
+   recorrido del tabulador, que si no seguían ahí para el teclado. */
+.ficha-abierta .hamb,.ficha-abierta .idioma{
+  opacity:0;pointer-events:none;visibility:hidden;
+  transition:opacity 180ms ease,visibility 0s linear 180ms;
+}
 /* abierto, las tres barras se cruzan: el mismo botón cierra */
 .menu-abierto .hamb span:nth-child(1){transform:translateY(8px) rotate(45deg)}
 .menu-abierto .hamb span:nth-child(2){opacity:0}
@@ -1121,12 +1130,14 @@ function abre(i, b) {
   requestAnimationFrame(function () {
     ven.classList.add('abierta');
     document.body.classList.add('trabado');
+    document.documentElement.classList.add('ficha-abierta');
   });
   document.getElementById('v-x').focus({ preventScroll: true });
 }
 function cierra() {
   ven.classList.remove('abierta');
   document.body.classList.remove('trabado');
+  document.documentElement.classList.remove('ficha-abierta');
   try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
   window.scrollTo(0, vuelta);
   if (desde && desde.focus) desde.focus({ preventScroll: true });
