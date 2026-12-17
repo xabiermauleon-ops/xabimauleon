@@ -119,7 +119,7 @@ header{top:33.5pt;display:flex;justify-content:space-between;align-items:flex-st
 .pd{font-size:7.6pt;font-weight:300;line-height:9.6pt;margin-top:1.6pt;opacity:.82}
 .rejC .pd{margin-top:2.6pt}
 
-.cierre{top:659pt;border-top:.7pt solid rgba(251,241,236,.55);padding-top:22pt}
+.cierre{top:672pt}
 .ct{font-size:34pt;font-weight:300;line-height:1;letter-spacing:-.02em}
 .cc{font-size:9pt;font-weight:300;margin-top:11pt}
 """
